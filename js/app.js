@@ -4,6 +4,8 @@ const D = window.PROYECTO;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CAPA = {}; D.capas.forEach(c => CAPA[c.clave] = c);
+const FU = window.FUENTES || {};
+const enlace = (k, txt) => { const f = FU[k]; if (!f) return ''; return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(txt || (f.medio + ': ' + f.titulo)) + '</a>'; };
 
 function credito(f) {
   if (!f || !f.autor) return '';
@@ -28,7 +30,9 @@ $('marca').textContent = D.titulo; $('titulo').textContent = D.titulo; $('bajada
 $('subtitulo').textContent = D.subtitulo; $('escuela').textContent = D.escuela;
 $('heroBg').style.backgroundImage = 'url("' + D.fotoPortada.url + '")';
 $('heroCredito').innerHTML = esc(D.fotoPortada.lugar || '') + ' · ' + credito(D.fotoPortada);
-$('cifras').innerHTML = D.cifras.map(c => '<div class="cifra"><b>' + esc(c.n) + '</b><span>' + esc(c.t) + '</span></div>').join('');
+$('cifras').innerHTML = D.cifras.map(c => '<div class="cifra"><b>' + esc(c.n) + '</b><span>' + esc(c.t) + '</span>' + (c.f ? '<br>' + enlace(c.f, 'Fuente: ' + (FU[c.f] || {}).medio) : '') + '</div>').join('');
+$('aviso').textContent = D.aviso.replace(/^Simulación didáctica\.\s*/, '');
+$('contexto').innerHTML = (D.contexto || []).map(c => '<li>' + esc(c.dato) + '<span class="fuente">' + enlace(c.f) + '</span></li>').join('');
 $('probTitulo').textContent = D.problema.titulo; $('probTexto').textContent = D.problema.texto; $('probPregunta').textContent = D.problema.pregunta;
 $('probGrid').innerHTML = D.problema.tarjetas.map(t => '<article class="card">' + foto(t.foto) + '<div class="body"><h3>' + esc(t.titulo) + '</h3><p>' + esc(t.texto) + '</p></div></article>').join('');
 $('claseGrid').innerHTML = D.clases.map((c, i) => '<article class="card">' +
@@ -42,12 +46,26 @@ $('afFoto').style.backgroundImage = 'url("' + D.fotoPortada.url + '")';
 $('pie').innerHTML = D.pie.map((x, i) => '<p>' + (i ? esc(x) : '<b>' + esc(x) + '</b>') + '</p>').join('');
 
 /* Créditos (sin repetir) */
-const vistas = new Set(), todas = [D.fotoPortada, ...D.problema.tarjetas.map(t => t.foto), ...D.clases.map(c => c.foto), ...D.puntos.map(p => p.foto), ...D.galeria];
+const vistas = new Set(), todas = [D.fotoPortada, ...D.problema.tarjetas.map(t => t.foto), ...D.clases.map(c => c.foto), ...D.puntos.map(p => p.foto), ...D.galeria].filter(Boolean);
 $('listaCreditos').innerHTML = todas.filter(f => f && f.autor && !vistas.has(f.url) && vistas.add(f.url)).map(f => {
   const nombre = decodeURIComponent((f.pagina || '').split('File:')[1] || f.url).replace(/_/g, ' ');
   return '<li>' + (f.pagina ? '<a href="' + esc(f.pagina) + '" target="_blank" rel="noopener">' + esc(nombre) + '</a>' : esc(nombre)) +
     ', de ' + esc(f.autor) + (f.licencia ? ' (' + esc(f.licencia) + ')' : '') + (f.ilustrativa ? ' · ilustrativa' : '') + '</li>';
 }).join('');
+
+$('listaFuentes').innerHTML = Object.values(FU).map(f => '<li><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.titulo) + '</a>, ' + esc(f.medio) + '</li>').join('');
+
+/* ---------------- Tablero del relevamiento ---------------- */
+function barras(el, filas, max) {
+  $(el).innerHTML = filas.map(f => '<div class="barra"><span>' + esc(f.n) + '</span><i style="width:' + Math.max(4, Math.round(f.v / max * 100)) + '%;background:' + esc(f.c) + '"></i><b>' + f.v + '</b></div>').join('');
+}
+const sim = D.puntos.filter(p => p.tipo === 'simulado');
+const porCapa = D.capas.map(c => ({ n: c.nombre, c: c.color, v: sim.filter(p => p.capa === c.clave).length })).filter(x => x.v);
+barras('barCapa', porCapa, Math.max(1, ...porCapa.map(x => x.v)));
+const grav = [['Alta', '#c0341d'], ['Media', '#e0962b'], ['Baja', '#1e9653']].map(([g, c]) => ({ n: g, c, v: sim.filter(p => p.ficha && p.ficha.gravedad === g).length }));
+barras('barGrav', grav, Math.max(1, ...grav.map(x => x.v)));
+const tipos = [{ n: 'Focos simulados', c: '#e0962b', v: sim.length }, { n: 'Hechos documentados', c: '#7a3fb0', v: D.puntos.filter(p => p.tipo === 'documentado').length }];
+barras('barTipo', tipos, Math.max(...tipos.map(x => x.v)));
 
 /* ---------------- Mapa real ---------------- */
 const hayLeaflet = typeof L !== 'undefined';
@@ -71,7 +89,7 @@ function dibujarCanal(m, etiqueta) {
 }
 function icono(p) {
   const c = (CAPA[p.capa] || {}).color || '#555';
-  return L.divIcon({ className: '', html: '<div class="pin' + (p.id === elegido ? ' on' : '') + '" style="background:' + c + '"><b>' + esc(p.id) + '</b></div>', iconSize: [34, 34], iconAnchor: [17, 34] });
+  return L.divIcon({ className: '', html: '<div class="pin' + (p.id === elegido ? ' on' : '') + (p.tipo === 'documentado' && p.capa === 'doc' ? ' docpin' : '') + '" style="background:' + c + '"><b>' + esc(p.id) + '</b></div>', iconSize: [34, 34], iconAnchor: [17, 34] });
 }
 function iniciarMapa() {
   mapa = L.map('map', { scrollWheelZoom: false, zoomControl: true });
@@ -100,10 +118,17 @@ function dibujarPanel() {
   if (!p) { $('panel').innerHTML = '<div class="body"><p>No hay puntos visibles. Activá alguna capa.</p></div>'; return; }
   const capa = CAPA[p.capa] || { nombre: '', color: '#555' };
   const gm = 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
-  $('panel').innerHTML = foto(p.foto, 'Punto ' + p.id) +
-    '<div class="body"><span class="cat" style="background:' + esc(capa.color) + '">' + esc(capa.nombre) + '</span>' +
+  const cab = p.foto ? foto(p.foto, 'Punto ' + p.id) : '<div class="doc-head" style="background:linear-gradient(135deg,' + esc(capa.color) + ',#2a1640)">Punto ' + esc(p.id) + ' · ' + esc(capa.nombre) + '</div>';
+  const tipo = p.tipo === 'documentado' ? '<span class="tipo doc">Hecho documentado</span>' : '<span class="tipo sim">Foco simulado</span>';
+  const f = p.ficha;
+  const ficha = f ? '<table class="ficha"><tr><th>Relevamiento</th><td>' + esc(f.fecha) + ' · ' + esc(f.equipo) + '</td></tr>' +
+    '<tr><th>Gravedad</th><td class="grav-' + esc(f.gravedad) + '">' + esc(f.gravedad) + '</td></tr>' +
+    '<tr><th>Residuos</th><td>' + esc(f.residuos) + '</td></tr><tr><th>Distancia al agua</th><td>' + esc(f.agua) + '</td></tr></table>' : '';
+  const base = p.base ? '<p class="base">' + (p.tipo === 'documentado' ? 'Fuente: ' : 'Basado en: ') + enlace(p.base) + '</p>' : '';
+  $('panel').innerHTML = cab +
+    '<div class="body"><span class="cat" style="background:' + esc(capa.color) + '">' + esc(capa.nombre) + '</span> ' + tipo +
     '<h3>' + esc(p.titulo) + '</h3><p class="lugar">' + esc(p.lugar) + '</p>' +
-    '<p>' + esc(p.cronica) + '</p>' + (p.testimonio ? '<blockquote>' + esc(p.testimonio) + '</blockquote>' : '') +
+    '<p>' + esc(p.cronica) + '</p>' + (p.testimonio ? '<blockquote>' + esc(p.testimonio) + '</blockquote>' : '') + ficha + base +
     (p.audio ? '<audio controls preload="none" style="width:100%" src="' + esc(p.audio) + '"></audio>' : '') +
     '<p class="coord">' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + '</p>' +
     '<div class="row"><a class="btn" href="' + gm + '" target="_blank" rel="noopener">Abrir en Google Maps</a>' +
