@@ -83,8 +83,10 @@ fotos/          fotos del relevamiento
 audios/         micro-podcasts
 ```
 
+Cada vez que se cambie `js/datos.js`, conviene subir el número `?v=3` que aparece en `index.html` (por ejemplo a `?v=4`) para que los navegadores no muestren la versión vieja.
+
 Para probarla en la computadora antes de subirla, alcanza con abrir `index.html` con el navegador (necesita internet para el mapa y las fotos).
 
-Créditos del mapa: © colaboradores de OpenStreetMap, © CARTO, imagen satelital © Esri. Mapa interactivo hecho con Leaflet.
+Créditos del mapa: © colaboradores de OpenStreetMap, mapa de calles e imagen satelital © Esri. Mapa interactivo hecho con Leaflet.
 
 Material educativo de uso libre: se puede copiar, adaptar y compartir citando el proyecto original.
