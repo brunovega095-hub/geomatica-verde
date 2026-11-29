@@ -4,8 +4,8 @@
  * Qué hace:
  *  - Recibe desde la página una foto y los datos de un foco.
  *  - Guarda la foto en la carpeta de Drive "Geomática Verde - Aportes".
- *  - Agrega una fila en la hoja "Aportes" de esta planilla, con Aprobado = NO.
- *  - Devuelve a la página solo los aportes con Aprobado = SI.
+ *  - Agrega una fila en la hoja "Aportes" de esta planilla, ya aprobada (Aprobado = SI).
+ *  - Devuelve a la página los aportes con Aprobado = SI. Para ocultar uno, cambiarlo a NO.
  *
  * Cómo se usa: ver google/INSTRUCCIONES.md
  */
@@ -14,6 +14,7 @@ const HOJA = 'Aportes';
 const CARPETA = 'Geomática Verde - Aportes';
 const COLUMNAS = ['Fecha', 'Aprobado', 'Capa', 'Título', 'Descripción', 'Lugar', 'Latitud', 'Longitud', 'Autor', 'Foto (ID)', 'Foto (enlace)'];
 const CAPAS = ['res', 'agua', 'verde'];
+const APROBAR_AUTOMATICO = true; // false = cada aporte espera aprobación manual
 const MAX_FOTO_BYTES = 4 * 1024 * 1024; // 4 MB
 
 function hoja_() {
@@ -73,7 +74,7 @@ function doPost(e) {
       fotoUrl = archivo.getUrl();
     }
 
-    hoja_().appendRow([new Date(), 'NO', capa, titulo, texto_(d.descripcion, 600), texto_(d.lugar, 120),
+    hoja_().appendRow([new Date(), APROBAR_AUTOMATICO ? 'SI' : 'NO', capa, titulo, texto_(d.descripcion, 600), texto_(d.lugar, 120),
       lat, lng, texto_(d.autor, 80), fotoId, fotoUrl]);
     return respuesta_({ ok: true });
   } catch (err) {

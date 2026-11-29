@@ -1,6 +1,6 @@
 # Recibir aportes con foto (Google, gratis y sin registro para quien aporta)
 
-Los aportes que la gente envía desde la página se guardan en **tu** Google Drive y en **tu** planilla de Google Sheets. Quien aporta no necesita cuenta. Nada se publica hasta que lo apruebes.
+Los aportes que la gente envía desde la página se guardan en **tu** Google Drive y en **tu** planilla de Google Sheets. Quien aporta no necesita cuenta. Cada aporte aparece en el mapa apenas se envía.
 
 ## Configuración (una sola vez, unos 10 minutos)
 
@@ -16,9 +16,11 @@ Los aportes que la gente envía desde la página se guardan en **tu** Google Dri
 
 Listo: en la página aparece la sección **Aportá un dato**.
 
-## Aprobar aportes
+## Ocultar o revisar aportes
 
-Abrir la planilla, hoja **Aportes**. Cada aporte llega con **Aprobado = NO**. Para publicarlo, cambiar a **SI**. Para despublicarlo, volver a **NO** o borrar la fila. Las fotos quedan en la carpeta de Drive `Geomática Verde - Aportes`.
+Abrir la planilla, hoja **Aportes**. Cada aporte llega con **Aprobado = SI** y se ve en el mapa. Para ocultar uno, cambiarlo a **NO** o borrar la fila.
+
+Si se prefiere revisar antes de publicar, en `Codigo.gs` cambiar `APROBAR_AUTOMATICO = true` por `false` y publicar una nueva versión (ver abajo). Las fotos quedan en la carpeta de Drive `Geomática Verde - Aportes`.
 
 ## Si se cambia el código del script
 
