@@ -34,6 +34,10 @@ Ese enlace es el que se comparte con la profesora, las familias y los vecinos. E
 
 ---
 
+## Aportes de la comunidad (fotos y datos desde la página)
+
+La sección **Aportá un dato** permite que cualquier persona cargue una foto y un foco desde la página, sin registrarse. Los aportes se guardan en Google Drive y Google Sheets de quien administra el proyecto y solo aparecen en el mapa cuando se aprueban (columna **Aprobado = SI**). La configuración está en la carpeta `google/` (ver `google/INSTRUCCIONES.md`).
+
 ## Adaptar la página a otro curso o a otro lugar
 
 Todo lo que cambia está en **un solo archivo: `js/datos.js`**. Se puede editar desde GitHub: abrir el archivo, tocar el lápiz (**Edit**), cambiar los textos y tocar **Commit changes**.
@@ -86,7 +90,7 @@ fotos/          fotos del relevamiento
 audios/         micro-podcasts
 ```
 
-Cada vez que se cambie `js/datos.js`, conviene subir el número `?v=4` que aparece en `index.html` (por ejemplo a `?v=5`) para que los navegadores no muestren la versión vieja.
+Cada vez que se cambie `js/datos.js`, conviene subir el número `?v=5` que aparece en `index.html` (por ejemplo a `?v=6`) para que los navegadores no muestren la versión vieja.
 
 Para probarla en la computadora antes de subirla, alcanza con abrir `index.html` con el navegador (necesita internet para el mapa y las fotos).
 

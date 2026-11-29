@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="css/estilos.css?v=4">
+<link rel="stylesheet" href="css/estilos.css?v=5">
 </head>
 <body>
 <nav id="nav"><div class="in">
   <a class="marca" href="#inicio"><span class="logo" aria-hidden="true"></span><span id="marca">Geomática Verde</span></a>
-  <div class="links"><a href="#canal">El canal</a><a href="#datos">Datos reales</a><a href="#clases">Clases</a><a href="#mapa">Mapa</a><a href="#galeria">Galería</a><a href="#difusion">Difusión</a><a href="#creditos">Fuentes</a></div>
+  <div class="links"><a href="#canal">El canal</a><a href="#datos">Datos reales</a><a href="#clases">Clases</a><a href="#mapa">Mapa</a><a href="#aportar">Aportar</a><a href="#galeria">Galería</a><a href="#difusion">Difusión</a><a href="#creditos">Fuentes</a></div>
 </div></nav>
 
 <header class="hero" id="inicio">
@@ -69,6 +69,36 @@
   </div>
 </div></section>
 
+<section class="band" id="aportar" hidden><div class="in">
+  <div class="dos"><div><h2>Aportá un dato</h2>
+  <p class="lead">¿Viste un foco de basura, agua estancada o un espacio cuidado junto al canal? Cargalo acá. No hace falta registrarse. Los aportes se publican en el mapa después de ser revisados.</p></div>
+  <p class="pregunta">Cuidemos a las personas: no subas fotos con caras ni direcciones de casas.</p></div>
+  <form id="formAporte" class="form-aporte" novalidate>
+    <div class="campo-foto">
+      <label class="lbl-campo" for="aFoto">Foto</label>
+      <label class="zona-foto" id="zonaFoto"><input type="file" id="aFoto" accept="image/*" capture="environment"><span id="zonaTxt">Tocá para sacar o elegir una foto</span><img id="aPrev" alt="" hidden></label>
+    </div>
+    <div class="campos">
+      <label class="lbl-campo" for="aCapa">Tipo</label>
+      <select id="aCapa"><option value="res">Residuos o basura</option><option value="agua">Agua estancada o contaminada</option><option value="verde">Espacio verde o tramo cuidado</option></select>
+      <label class="lbl-campo" for="aTitulo">Título *</label>
+      <input id="aTitulo" maxlength="90" placeholder="Ej.: Bolsas acumuladas bajo el puente" required>
+      <label class="lbl-campo" for="aDesc">Descripción</label>
+      <textarea id="aDesc" maxlength="600" rows="3" placeholder="Qué se ve, desde cuándo, cómo afecta al barrio"></textarea>
+      <label class="lbl-campo" for="aLugar">Referencia del lugar</label>
+      <input id="aLugar" maxlength="120" placeholder="Ej.: Calle Gorriti y Santa Cruz">
+      <label class="lbl-campo" for="aAutor">Nombre o equipo (opcional)</label>
+      <input id="aAutor" maxlength="80" placeholder="Ej.: Equipo 2, 3.er año">
+      <input id="aWeb" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="lbl-campo">Ubicación *</p>
+      <div class="row"><button type="button" class="btn borde-osc" id="aGps">Usar mi ubicación</button><button type="button" class="btn borde-osc" id="aMapa">Marcar en el mapa</button></div>
+      <p class="note" id="aUbic">Todavía no se eligió la ubicación.</p>
+      <button type="submit" class="btn" id="aEnviar">Enviar aporte</button>
+      <p class="note" id="aMsg" role="status"></p>
+    </div>
+  </form>
+</div></section>
+
 <section class="band tono" id="galeria"><div class="in">
   <h2>Galería</h2>
   <p class="lead">Fotos de San Pedro de Jujuy y de casos similares. Cuando estén las fotos del relevamiento, reemplazan a las ilustrativas.</p>
@@ -108,7 +138,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/datos.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/datos.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
