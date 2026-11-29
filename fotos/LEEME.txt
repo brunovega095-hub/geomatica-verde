@@ -1,0 +1,8 @@
+Subí acá las fotos del relevamiento con estos nombres:
+
+problema1.jpg, problema2.jpg, problema3.jpg
+clase1.jpg, clase2.jpg, clase3.jpg, clase4.jpg
+punto1.jpg ... punto8.jpg
+galeria1.jpg ... galeria6.jpg
+
+Sin espacios ni tildes. Si una foto no está, la página muestra un dibujo.
