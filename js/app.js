@@ -238,7 +238,11 @@ if (D.aportesURL) {
         lugar: $('aLugar').value, autor: $('aAutor').value, lat: ubic.lat, lng: ubic.lng, web: $('aWeb').value }) });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'Error');
-      msg.textContent = '¡Gracias! Tu aporte quedó guardado y se publicará en el mapa cuando sea revisado.';
+      agregarAportes([{ lat: ubic.lat, lng: ubic.lng, titulo: $('aTitulo').value, descripcion: $('aDesc').value, lugar: $('aLugar').value,
+        autor: $('aAutor').value, capa: $('aCapa').value, fecha: new Date().toLocaleDateString('es-AR'), foto: fotoData }]);
+      const nuevo = D.puntos[D.puntos.length - 1];
+      msg.textContent = '¡Gracias! Tu aporte ya está en el mapa.';
+      elegir(nuevo.id, true); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
       $('formAporte').reset(); fotoData = ''; $('aPrev').hidden = true; $('zonaTxt').hidden = false;
       ubic = null; $('aUbic').textContent = 'Todavía no se eligió la ubicación.';
       if (marcaNueva) { mapa.removeLayer(marcaNueva); marcaNueva = null; }
