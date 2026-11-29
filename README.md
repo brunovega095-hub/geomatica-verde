@@ -2,17 +2,19 @@
 
 Página web de un proyecto escolar interdisciplinario (Lengua y Literatura, Geografía y Ciencia, Tecnología y Sociedad) del 3.er año del Colegio Secundario N.° 60 de San Pedro de Jujuy.
 
-Los estudiantes recorren el canal, registran los focos de contaminación y los publican en un mapa para que el barrio los conozca. La página incluye:
+Los estudiantes recorren el **Arroyo de San Pedro**, el canal que atraviesa la ciudad, registran sus focos de contaminación y los publican en un mapa abierto. La página incluye:
 
 - El problema del canal, con fotos.
 - Las cuatro clases de CTS, paso a paso.
-- **El producto final:** un mapa interactivo con tres capas (alertas por residuos, cuencas críticas y puntos verdes). Cada punto muestra foto, crónica, testimonio, audio y un enlace a Google Maps.
+- **El producto final:** un mapa real de San Pedro de Jujuy (mapa y vista satelital) con el recorrido del canal tomado de OpenStreetMap y cuatro capas: alertas por residuos, cuencas críticas, espacios verdes y dónde reclamar. Cada punto muestra foto, crónica, testimonio, audio, coordenadas y un enlace a Google Maps.
 - Una galería de fotos del relevamiento.
 - Un afiche con código QR para imprimir y pegar en la escuela y en los centros vecinales.
 
 No necesita programas ni servidores: son archivos HTML, CSS y JavaScript que se publican gratis con GitHub Pages.
 
-> Los puntos, crónicas y testimonios que vienen cargados son **de ejemplo**. Cada curso los reemplaza con su propio relevamiento.
+> Las ubicaciones, barrios y calles son reales. Las crónicas, los testimonios y las fotos marcadas como **Imagen ilustrativa** son de ejemplo: cada curso los reemplaza con su propio relevamiento.
+>
+> Las fotos actuales provienen de Wikimedia Commons, con licencias libres, y la página muestra su autor y su licencia.
 
 ---
 
@@ -45,15 +47,12 @@ Todo lo que cambia está en **un solo archivo: `js/datos.js`**. Se puede editar 
 
 ### Cargar las fotos
 
-1. Ponerles nombres simples, sin espacios ni tildes: `punto1.jpg`, `clase1.jpg`, `galeria1.jpg`, etc.
+1. Ponerles nombres simples, sin espacios ni tildes: `punto1.jpg`, `punto2.jpg`, etc.
 2. Subirlas a la carpeta `fotos` del repositorio (**Add file > Upload files**, dentro de la carpeta).
-3. En `js/datos.js`, cada foto ya tiene su nombre indicado (`foto: 'fotos/punto1.jpg'`). Si se usa el mismo nombre, aparece sola.
+3. En `js/datos.js`, en el punto que corresponda, reemplazar la foto por:
+   `foto: { url: 'fotos/punto1.jpg', autor: 'Equipo 1, 3.er año' }`
 
-Mientras una foto no esté subida, la página muestra un dibujo en su lugar.
-
-> El botón **Cargar foto** de cada imagen sirve para probar en clase: la foto se ve solo en ese navegador y no se guarda en GitHub. Para que todos la vean, hay que subirla a la carpeta `fotos`.
-
-Conviene que las fotos pesen menos de 1 MB. Desde el celular se pueden achicar enviándolas por WhatsApp o con cualquier editor de fotos.
+Conviene que las fotos pesen menos de 1 MB. Si se usa una foto de internet, tiene que tener licencia libre y hay que indicar su autor.
 
 ### Cargar los audios
 
@@ -61,9 +60,9 @@ Subir los micro-podcasts a la carpeta `audios` (formato `.mp3` o `.m4a`) y compl
 
 ### Ubicar los puntos en el mapa
 
-El mapa es esquemático: cada punto se ubica con `x` (de 0, izquierda, a 1000, derecha) e `y` (de 0, arriba, a 700, abajo). El recorrido del canal se dibuja con la lista `recorrido`.
+Cada punto tiene `lat` y `lng`, que son sus coordenadas reales. En Google Maps, mantener apretado sobre el lugar: aparecen dos números, por ejemplo `-24.2316, -64.8669`. El primero va en `lat` y el segundo en `lng`.
 
-Para que el botón **Ver en Google Maps** lleve al lugar exacto, completar `lat` y `lng`. En Google Maps, mantener apretado sobre el lugar: aparecen dos números, por ejemplo `-24.2316, -64.8669`. El primero va en `lat` y el segundo en `lng`.
+El recorrido del canal (`canal.coords`) se tomó de OpenStreetMap. Para otro lugar, se puede buscar el curso de agua en [openstreetmap.org](https://www.openstreetmap.org) o marcarlo a mano con varias coordenadas seguidas.
 
 ### Cuidados éticos
 
@@ -79,11 +78,13 @@ Para que el botón **Ver en Google Maps** lleve al lugar exacto, completar `lat`
 index.html      estructura de la página
 css/estilos.css colores y diseño
 js/datos.js     TEXTOS, PUNTOS Y FOTOS (lo único que hay que editar)
-js/app.js       funcionamiento del mapa, las fotos y el QR
+js/app.js       funcionamiento del mapa (Leaflet), las fotos y el QR
 fotos/          fotos del relevamiento
 audios/         micro-podcasts
 ```
 
-Para probarla en la computadora antes de subirla, alcanza con abrir `index.html` con el navegador.
+Para probarla en la computadora antes de subirla, alcanza con abrir `index.html` con el navegador (necesita internet para el mapa y las fotos).
+
+Créditos del mapa: © colaboradores de OpenStreetMap, © CARTO, imagen satelital © Esri. Mapa interactivo hecho con Leaflet.
 
 Material educativo de uso libre: se puede copiar, adaptar y compartir citando el proyecto original.
