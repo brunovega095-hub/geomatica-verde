@@ -1,0 +1,2 @@
+Subí acá los micro-podcasts (.mp3 o .m4a), por ejemplo punto1.mp3,
+y completá en js/datos.js:  audio: 'audios/punto1.mp3'
