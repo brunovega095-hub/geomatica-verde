@@ -146,3 +146,15 @@ footer{background:#08262d;color:#cfe3e6;padding:36px 0}footer p{margin:4px 0}
 .subt{margin-top:26px}
 @media(max-width:980px){.contexto,.tablero{grid-template-columns:minmax(0,1fr)}}
 .pin.docpin{border-radius:8px;transform:rotate(0)}.pin.docpin b{transform:none}
+
+.form-aporte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;margin-top:28px;background:var(--tono);border-radius:var(--r);padding:24px}
+.form-aporte input:not([type=file]),.form-aporte select,.form-aporte textarea{width:100%;font:16px Inter;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.form-aporte .lbl-campo{margin:14px 0 6px}
+.zona-foto{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border:2px dashed #9fb6bb;border-radius:12px;background:#fff;cursor:pointer;overflow:hidden;text-align:center;padding:12px;color:var(--soft)}
+.zona-foto input{position:absolute;opacity:0;width:1px;height:1px}
+.zona-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zona-foto:focus-within{outline:3px solid var(--alert)}
+#aEnviar{margin-top:18px}
+.trampa{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important}
+.eligiendo #map{outline:4px solid #d97706;cursor:crosshair}
+@media(max-width:980px){.form-aporte{grid-template-columns:minmax(0,1fr)}}
