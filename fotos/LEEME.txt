@@ -1,8 +1,4 @@
-Subí acá las fotos del relevamiento con estos nombres:
+Subí acá las fotos propias del relevamiento (sin espacios ni tildes en el nombre),
+por ejemplo punto1.jpg, y en js/datos.js reemplazá la foto del punto por:
 
-problema1.jpg, problema2.jpg, problema3.jpg
-clase1.jpg, clase2.jpg, clase3.jpg, clase4.jpg
-punto1.jpg ... punto8.jpg
-galeria1.jpg ... galeria6.jpg
-
-Sin espacios ni tildes. Si una foto no está, la página muestra un dibujo.
+  foto: { url: 'fotos/punto1.jpg', autor: 'Equipo 1, 3.er año' }
