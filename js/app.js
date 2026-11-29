@@ -119,7 +119,7 @@ function dibujarPanel() {
   const capa = CAPA[p.capa] || { nombre: '', color: '#555' };
   const gm = 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
   const cab = p.foto ? foto(p.foto, 'Punto ' + p.id) : '<div class="doc-head" style="background:linear-gradient(135deg,' + esc(capa.color) + ',#2a1640)">Punto ' + esc(p.id) + ' · ' + esc(capa.nombre) + '</div>';
-  const tipo = p.tipo === 'documentado' ? '<span class="tipo doc">Hecho documentado</span>' : '<span class="tipo sim">Foco simulado</span>';
+  const tipo = p.tipo === 'documentado' ? '<span class="tipo doc">Hecho documentado</span>' : p.tipo === 'aporte' ? '<span class="tipo sim" style="background:#fdebd0;color:#8a4b00">Aporte de la comunidad' + (p.fecha ? ' · ' + esc(p.fecha) : '') + '</span>' : '<span class="tipo sim">Foco simulado</span>';
   const f = p.ficha;
   const ficha = f ? '<table class="ficha"><tr><th>Relevamiento</th><td>' + esc(f.fecha) + ' · ' + esc(f.equipo) + '</td></tr>' +
     '<tr><th>Gravedad</th><td class="grav-' + esc(f.gravedad) + '">' + esc(f.gravedad) + '</td></tr>' +
@@ -165,6 +165,88 @@ if (hayLeaflet) {
   $('map').innerHTML = '<p style="padding:20px">No se pudo cargar el mapa. Revisá la conexión a internet.</p>';
 }
 dibujarPanel();
+
+/* ---------------- Aportes de la comunidad (Google Apps Script) ---------------- */
+let siguienteId = Math.max(...D.puntos.map(p => p.id)) + 1;
+function agregarAportes(lista) {
+  (lista || []).forEach(x => {
+    if (!isFinite(x.lat) || !isFinite(x.lng)) return;
+    const p = { id: siguienteId++, tipo: 'aporte', capa: 'aporte', lat: x.lat, lng: x.lng,
+      lugar: x.lugar || 'Aporte de la comunidad', titulo: x.titulo || 'Aporte', cronica: x.descripcion || '',
+      testimonio: '', fecha: x.fecha, base: null, audio: '',
+      foto: x.foto ? { url: x.foto, autor: x.autor || 'Aporte de la comunidad' } : null };
+    D.puntos.push(p);
+    if (mapa) marcas[p.id] = L.marker([p.lat, p.lng], { icon: icono(p), title: p.id + '. ' + p.titulo }).on('click', () => elegir(p.id, false)).addTo(mapa);
+  });
+}
+if (D.aportesURL) {
+  $('aportar').hidden = false;
+  fetch(D.aportesURL).then(r => r.json()).then(j => { if (j && j.ok) agregarAportes(j.aportes); }).catch(() => {});
+
+  let ubic = null, marcaNueva = null, eligiendo = false, fotoData = '';
+  const ponerUbic = (lat, lng, como) => {
+    ubic = { lat: +lat.toFixed(6), lng: +lng.toFixed(6) };
+    $('aUbic').textContent = 'Ubicación ' + como + ': ' + ubic.lat + ', ' + ubic.lng;
+    if (mapa) {
+      if (marcaNueva) marcaNueva.setLatLng([ubic.lat, ubic.lng]);
+      else marcaNueva = L.marker([ubic.lat, ubic.lng], { draggable: true, icon: L.divIcon({ className: '', html: '<div class="pin" style="background:#d97706"><b>+</b></div>', iconSize: [34, 34], iconAnchor: [17, 34] }) })
+        .on('dragend', e => { const ll = e.target.getLatLng(); ponerUbic(ll.lat, ll.lng, 'marcada en el mapa'); }).addTo(mapa);
+    }
+  };
+  $('aGps').onclick = () => {
+    if (!navigator.geolocation) { $('aUbic').textContent = 'Este dispositivo no permite usar la ubicación.'; return; }
+    $('aUbic').textContent = 'Buscando ubicación…';
+    navigator.geolocation.getCurrentPosition(pos => ponerUbic(pos.coords.latitude, pos.coords.longitude, 'del GPS'),
+      () => { $('aUbic').textContent = 'No se pudo obtener la ubicación. Probá con “Marcar en el mapa”.'; }, { enableHighAccuracy: true, timeout: 15000 });
+  };
+  $('aMapa').onclick = () => {
+    eligiendo = true; document.body.classList.add('eligiendo');
+    $('aUbic').textContent = 'Tocá el lugar en el mapa.';
+    document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  if (mapa) mapa.on('click', e => {
+    if (!eligiendo) return;
+    eligiendo = false; document.body.classList.remove('eligiendo');
+    ponerUbic(e.latlng.lat, e.latlng.lng, 'marcada en el mapa');
+    $('aportar').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('aFoto').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const m = 1600, s = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        fotoData = c.toDataURL('image/jpeg', .8);
+        $('aPrev').src = fotoData; $('aPrev').hidden = false; $('zonaTxt').hidden = true;
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  $('formAporte').onsubmit = async e => {
+    e.preventDefault();
+    const msg = $('aMsg');
+    if (!$('aTitulo').value.trim()) { msg.textContent = 'Escribí un título.'; $('aTitulo').focus(); return; }
+    if (!ubic) { msg.textContent = 'Elegí la ubicación con el GPS o en el mapa.'; return; }
+    $('aEnviar').disabled = true; msg.textContent = 'Enviando…';
+    try {
+      const r = await fetch(D.aportesURL, { method: 'POST', body: JSON.stringify({
+        foto: fotoData, capa: $('aCapa').value, titulo: $('aTitulo').value, descripcion: $('aDesc').value,
+        lugar: $('aLugar').value, autor: $('aAutor').value, lat: ubic.lat, lng: ubic.lng, web: $('aWeb').value }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'Error');
+      msg.textContent = '¡Gracias! Tu aporte quedó guardado y se publicará en el mapa cuando sea revisado.';
+      $('formAporte').reset(); fotoData = ''; $('aPrev').hidden = true; $('zonaTxt').hidden = false;
+      ubic = null; $('aUbic').textContent = 'Todavía no se eligió la ubicación.';
+      if (marcaNueva) { mapa.removeLayer(marcaNueva); marcaNueva = null; }
+    } catch (err) {
+      msg.textContent = 'No se pudo enviar (' + err.message + '). Revisá la conexión e intentá de nuevo.';
+    } finally { $('aEnviar').disabled = false; }
+  };
+}
 
 /* ---------------- QR y afiche ---------------- */
 const url = $('url'), qr = $('qr');

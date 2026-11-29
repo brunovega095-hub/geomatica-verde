@@ -122,8 +122,13 @@ window.PROYECTO = {
     { clave: 'agua',  nombre: 'Cuencas críticas',       color: '#1f6fd1' },
     { clave: 'doc',   nombre: 'Obras y operativos reales', color: '#7a3fb0' },
     { clave: 'verde', nombre: 'Espacios verdes',        color: '#1e9653' },
-    { clave: 'inst',  nombre: 'Dónde reclamar',         color: '#5b6470' }
+    { clave: 'inst',  nombre: 'Dónde reclamar',         color: '#5b6470' },
+    { clave: 'aporte', nombre: 'Aportes de la comunidad', color: '#d97706' }
   ],
+
+  /* APORTES: dirección de la app web de Google Apps Script (ver carpeta google/).
+     Si queda vacío, el formulario "Aportar un dato" no se muestra. */
+  aportesURL: 'https://script.google.com/macros/s/AKfycbxjKS1Mn3naW8BnTQlseatOTjrN7qe1_Q7uYkyi0kx0S6zvTaIS5TKAtPBC7rWCqfex/exec',
 
   canal: {
     nombre: 'Arroyo de San Pedro (canalizado)',
