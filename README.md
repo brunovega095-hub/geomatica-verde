@@ -12,6 +12,8 @@ Los estudiantes recorren el **Arroyo de San Pedro**, el canal que atraviesa la c
 
 No necesita programas ni servidores: son archivos HTML, CSS y JavaScript que se publican gratis con GitHub Pages.
 
+> **Es una simulación didáctica.** Las calles, los barrios, el recorrido del canal y los hechos marcados como *documentados* (obras y operativos) son reales y tienen su fuente. Los focos 1 a 7 y sus fichas se simularon a partir de problemas documentados por la Municipalidad, Recursos Hídricos y medios de Jujuy.
+>
 > Las ubicaciones, barrios y calles son reales. Las crónicas, los testimonios y las fotos marcadas como **Imagen ilustrativa** son de ejemplo: cada curso los reemplaza con su propio relevamiento.
 >
 > Las fotos actuales provienen de Wikimedia Commons, con licencias libres, y la página muestra su autor y su licencia.
@@ -41,7 +43,8 @@ Todo lo que cambia está en **un solo archivo: `js/datos.js`**. Se puede editar 
 | Título, curso, escuela | `titulo`, `subtitulo`, `etiquetas`, `pie` |
 | Texto del problema | `problema` |
 | Las clases | `clases` (título, pregunta y tres puntos por clase) |
-| Los puntos del mapa | `puntos` |
+| Los puntos del mapa | `puntos` (tipo `simulado` o `documentado`, con su `ficha` y su fuente `base`) |
+| Las fuentes consultadas | `FUENTES` y `contexto` |
 | Nombres y colores de las capas | `capas` |
 | Texto del afiche | `afiche` |
 
@@ -83,7 +86,7 @@ fotos/          fotos del relevamiento
 audios/         micro-podcasts
 ```
 
-Cada vez que se cambie `js/datos.js`, conviene subir el número `?v=3` que aparece en `index.html` (por ejemplo a `?v=4`) para que los navegadores no muestren la versión vieja.
+Cada vez que se cambie `js/datos.js`, conviene subir el número `?v=4` que aparece en `index.html` (por ejemplo a `?v=5`) para que los navegadores no muestren la versión vieja.
 
 Para probarla en la computadora antes de subirla, alcanza con abrir `index.html` con el navegador (necesita internet para el mapa y las fotos).
 

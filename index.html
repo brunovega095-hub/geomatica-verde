@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="css/estilos.css?v=3">
+<link rel="stylesheet" href="css/estilos.css?v=4">
 </head>
 <body>
 <nav id="nav"><div class="in">
   <a class="marca" href="#inicio"><span class="logo" aria-hidden="true"></span><span id="marca">Geomática Verde</span></a>
-  <div class="links"><a href="#canal">El canal</a><a href="#clases">Clases</a><a href="#mapa">Mapa</a><a href="#galeria">Galería</a><a href="#difusion">Difusión</a><a href="#creditos">Fuentes</a></div>
+  <div class="links"><a href="#canal">El canal</a><a href="#datos">Datos reales</a><a href="#clases">Clases</a><a href="#mapa">Mapa</a><a href="#galeria">Galería</a><a href="#difusion">Difusión</a><a href="#creditos">Fuentes</a></div>
 </div></nav>
 
 <header class="hero" id="inicio">
@@ -31,6 +31,7 @@
 </header>
 
 <section class="cifras"><div class="in" id="cifras"></div></section>
+<div class="aviso"><div class="in"><b>Simulación didáctica.</b> <span id="aviso"></span></div></div>
 
 <section class="band" id="canal"><div class="in">
   <div class="dos">
@@ -40,7 +41,13 @@
   <div class="grid3" id="probGrid"></div>
 </div></section>
 
-<section class="band tono" id="clases"><div class="in">
+<section class="band tono" id="datos"><div class="in">
+  <h2>Lo que dicen las fuentes</h2>
+  <p class="lead">Datos reales sobre el arroyo y los barrios, con su fuente. Son la base sobre la que se construyó la simulación.</p>
+  <ol class="contexto" id="contexto"></ol>
+</div></section>
+
+<section class="band" id="clases"><div class="in">
   <h2>La secuencia de CTS, clase por clase</h2>
   <p class="lead">Cuatro clases de Ciencia, Tecnología y Sociedad dentro del proyecto con Geografía y Lengua y Literatura.</p>
   <div class="grid4" id="claseGrid"></div>
@@ -55,6 +62,11 @@
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
   <p class="note" id="avisoMapa"></p>
+  <div class="tablero">
+    <div><h3>Relevamiento simulado: focos por capa</h3><div id="barCapa"></div></div>
+    <div><h3>Gravedad de los focos</h3><div id="barGrav"></div></div>
+    <div><h3>Tipo de información</h3><div id="barTipo"></div></div>
+  </div>
 </div></section>
 
 <section class="band tono" id="galeria"><div class="in">
@@ -85,6 +97,9 @@
 
 <section class="band tono" id="creditos"><div class="in">
   <h2>Fuentes y créditos</h2>
+  <h3 class="subt">Noticias y documentos consultados</h3>
+  <ul class="creditos" id="listaFuentes"></ul>
+  <h3 class="subt">Mapa y fotografías</h3>
   <p class="lead">Datos del mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>; mapa de calles © Esri; imagen satelital © Esri, Maxar, Earthstar Geographics. Fotos de <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> con licencias libres:</p>
   <ul class="creditos" id="listaCreditos"></ul>
 </div></section>
@@ -93,7 +108,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/datos.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/datos.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
